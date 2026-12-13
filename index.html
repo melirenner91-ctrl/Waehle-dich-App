@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wähle dich">
+<meta name="theme-color" content="#57263C">
+<title>Wähle dich · Melanie Renner</title>
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wähle dich">
+<meta name="theme-color" content="#57263C">
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#57263C;--plum2:#3E1A2B;--rose:#F1C9CF;--gold:#E2C27E;--cream:#F8F2EC;--ink:#3A2A2E;--mut:#8A7478;--line:#EAD9D3}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance}
+.view{display:none;flex:1;flex-direction:column}.view.on{display:flex}
+.k{font-size:12px;letter-spacing:.3em;font-weight:600;text-transform:uppercase}
+.hero{background:radial-gradient(ellipse at 50% 0%,#7A3A57 0%,var(--plum) 45%,var(--plum2) 100%);color:#F6ECE2;padding:calc(34px + env(safe-area-inset-top)) 24px 30px;border-radius:0 0 32px 32px}
+.hero .k{color:var(--gold)}.hero h1{font-size:32px;margin-top:10px}.hero h1 i{color:var(--rose)}
+.hero p{margin-top:10px;color:#E9CFD0;font-size:16px;line-height:1.5}
+.sos{display:flex;align-items:center;gap:14px;margin:-22px 18px 0;background:var(--gold);color:var(--plum2);border-radius:20px;padding:16px 18px;box-shadow:0 10px 24px rgba(87,38,60,.25);text-align:left;position:relative}
+.sos b{display:block;font-family:Lora,serif;font-weight:500;font-size:19px}.sos span{font-size:14px}
+.sos .ic{font-size:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;text-align:left;min-height:118px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 18px rgba(87,38,60,.05)}
+.tile .ic{font-size:24px}.tile b{font-family:Lora,serif;font-weight:400;font-size:18px;color:var(--plum);line-height:1.2}.tile span{font-size:13px;color:var(--mut);line-height:1.35}
+.tile.wide{grid-column:span 2;flex-direction:row;align-items:center;min-height:auto;gap:14px}.tile.wide div{display:flex;flex-direction:column;gap:4px}
+.top{background:var(--plum);color:#F6ECE2;padding:calc(16px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 28px 28px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--rose);font-size:15px;min-height:44px}
+.top .k{color:var(--gold);margin-top:6px}.top h2{font-size:28px;margin-top:8px}.top p{margin-top:8px;color:#E9CFD0;font-size:15px;line-height:1.45}
+.list{padding:18px;display:flex;flex-direction:column;gap:12px}
+.mbtn{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;min-height:72px;box-shadow:0 6px 18px rgba(87,38,60,.05)}
+.mbtn .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--plum);color:var(--gold);display:grid;place-items:center;font-size:20px}
+.mbtn b{display:block;font-family:Lora,serif;font-weight:400;font-size:18px;line-height:1.25;color:var(--plum)}
+.mbtn span{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+.sec{padding:18px 18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.player{display:flex;align-items:center;gap:16px}
+.play{flex:none;width:62px;height:62px;border-radius:50%;background:var(--plum);color:var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px rgba(87,38,60,.3)}
+.play svg{width:26px;height:26px}
+.pinfo{flex:1}.pinfo b{display:block;font-family:Lora,serif;font-weight:400;font-size:18px;color:var(--plum)}.pinfo small{color:var(--mut);font-size:13px}
+.bar{height:6px;border-radius:9px;background:#F1E3DE;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s linear}
+.ph{margin-top:14px;font-size:13px;color:#A0646C;background:#FBEFEF;border-radius:12px;padding:8px 12px;line-height:1.4}
+.tx{margin-top:14px;font-size:16px;line-height:1.6;color:#4A3A3E;display:none}.tx.on{display:block}
+.tgl{margin-top:10px;font-size:14px;color:var(--plum);text-decoration:underline;min-height:36px}
+.satz{background:var(--plum);color:#F6ECE2;border-radius:22px;padding:22px}
+.satz .k{color:var(--gold)}
+.satz q{display:block;font-family:Lora,serif;font-size:23px;line-height:1.3;margin-top:10px;quotes:"«" "»"}
+.copy{margin-top:14px;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(226,194,126,.6);color:var(--gold);border-radius:999px;padding:9px 16px;min-height:42px;font-size:15px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:#B08A4A;display:grid;place-items:center;font-family:Lora,serif}
+.step p{font-size:16px;line-height:1.5}.step p b{color:var(--plum);font-weight:500}
+.lib{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.lib h3{font-size:17px;color:var(--plum)}.lib p{margin-top:8px;font-size:16px;line-height:1.5}
+.lib .copy{color:var(--plum);border-color:var(--line);margin-top:10px}
+.pod{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.pod .cov{flex:none;width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--plum),#8E4A68);color:var(--gold);display:grid;place-items:center;font-family:Lora,serif;font-size:13px;text-align:center;line-height:1.1}
+.pod.bonus .cov{background:linear-gradient(135deg,#B08A4A,var(--gold));color:var(--plum2)}
+.pod b{display:block;font-family:Lora,serif;font-weight:400;font-size:17px;color:var(--plum)}.pod span{font-size:13px;color:var(--mut)}
+.badge{display:inline-block;font-size:11px;letter-spacing:.15em;font-weight:600;color:#B08A4A;margin-bottom:3px}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;background:#fff;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--plum)}
+.send{margin-top:14px;width:100%;min-height:52px;border-radius:999px;background:var(--plum);color:#F6ECE2;font-size:17px}
+.note{margin-top:12px;font-size:14px;color:var(--mut);line-height:1.45}
+.grp{font-size:12px;letter-spacing:.25em;font-weight:600;text-transform:uppercase;color:#B08A4A;margin:10px 4px -2px}
+.daily{background:var(--plum);color:#F6ECE2;border-radius:22px;padding:20px}.daily .k{color:var(--gold)}.daily h3{font-size:22px;margin-top:10px;line-height:1.3}.daily p{margin-top:10px;font-size:15px;line-height:1.5;color:#EBDCD3}.daily p b{color:var(--gold);font-weight:500}.daily textarea{margin-top:14px;min-height:110px;background:#FFFBF8;color:var(--ink)}.dnav{display:flex;justify-content:space-between;margin-top:10px}.dbtn{color:var(--rose);font-size:14px;min-height:40px}
+.foot{margin-top:auto;padding:18px 24px calc(22px + env(safe-area-inset-bottom));text-align:center;font-family:Lora,serif;font-style:italic;color:var(--mut);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:999;background:#57263C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;font-family:Outfit,sans-serif;color:#F8F2EC;text-align:center">
+<div style="font-family:Lora,serif;font-size:30px">Wähle dich 🤍</div>
+<div style="font-size:14px;opacity:.8">Testversion · bitte Passwort eingeben</div>
+<input id="gpw" type="password" style="font-size:17px;padding:12px 16px;border-radius:14px;border:0;width:240px;text-align:center">
+<button id="gbtn" style="font-size:15px;padding:11px 26px;border-radius:99px;border:0;background:#E2C27E;color:#57263C;font-weight:600">Öffnen</button>
+<div id="gerr" style="font-size:13px;color:#F1C9CF;min-height:16px"></div></div>
+<script>(function(){var P="loui";var g=document.getElementById("gate");
+try{if(localStorage.getItem("mr_ok")==="1"){g.remove();return}}catch(e){}
+function go(){if(document.getElementById("gpw").value.trim().toLowerCase()===P){try{localStorage.setItem("mr_ok","1")}catch(e){}g.remove()}else{document.getElementById("gerr").textContent="Leider falsch."}}
+document.getElementById("gbtn").onclick=go;document.getElementById("gpw").onkeydown=function(e){if(e.key==="Enter")go()};})();</script>
+
+<div class="wrap">
+<section class="view on" id="v-home">
+  <div class="hero"><div class="k">Wähle dich</div><h1 id="greet">Schön, dass<br><i>du da bist.</i></h1><p>Was brauchst du gerade?</p></div>
+  <button class="sos" data-go="r/moment"><span class="ic">🤍</span><span><b>Es brennt gerade</b><span>Erste Hilfe für den Moment</span></span></button>
+  <div class="grid" id="grid"></div>
+  <div class="foot">wähle dich selbst · Melanie</div>
+</section>
+<section class="view" id="v-rubric">
+  <div class="top"><button class="back" data-go="">← Übersicht</button><div class="k" id="rk"></div><h2 id="rt"></h2><p id="rd"></p></div>
+  <div class="list" id="rlist"></div>
+  <div class="foot">wähle dich selbst · Melanie</div>
+</section>
+<section class="view" id="v-item">
+  <div class="top"><button class="back" id="iback">← Zurück</button><div class="k" id="ik"></div><h2 id="it"></h2></div>
+  <div class="sec"><div class="card">
+    <div class="player"><button class="play" id="play" aria-label="Abspielen"></button><div class="pinfo"><b>Hör mir kurz zu</b><small id="dur"></small><div class="bar"><i id="prog"></i></div></div></div>
+    <div class="ph" id="ph"></div>
+    <button class="tgl" id="tgl">Text anzeigen</button><div class="tx" id="tx"></div>
+  </div></div>
+  <div class="sec"><div class="satz"><div class="k" id="sk">Dein Satz für jetzt</div><q id="satz"></q><button class="copy" id="copy">Satz kopieren</button></div></div>
+  <div class="sec" style="padding-bottom:26px"><div class="card step"><div class="n">1</div><p id="schritt"></p></div></div>
+  <div class="foot">wähle dich selbst · Melanie</div>
+</section>
+<section class="view" id="v-frage">
+  <div class="top"><button class="back" data-go="">← Übersicht</button><div class="k">Fragekasten</div><h2>Stell mir deine Frage</h2><p>Einmal im Monat beantworte ich eure Fragen im Audio «Du hast gefragt». Ganz ohne Namen, wenn du willst.</p></div>
+  <div class="sec" style="padding-bottom:26px">
+    <label for="q" class="k" style="color:#B08A4A">Deine Frage</label>
+    <textarea id="q" style="margin-top:10px" placeholder="Was beschäftigt dich gerade? Zum Beispiel: Wie sage ich Nein, ohne mich danach tagelang schlecht zu fühlen?"></textarea>
+    <label class="chk"><input type="checkbox" id="anon" checked> Anonym fragen</label>
+    <button class="send" id="send">Frage abschicken</button>
+    <p class="note" id="qnote">Prototyp: Die Frage wird noch nicht verschickt. In der fertigen App kommt sie direkt bei Melanie an.</p>
+  </div>
+  <div class="foot">wähle dich selbst · Melanie</div>
+</section>
+</div>
+<script>
+{
+const MOMENT=[
+ {g:'Vor dem Nein',id:'ja',ic:'✋',t:'Bevor ich Nein sage',s:'Jemand fragt, und dein Ja ist schon unterwegs.',k:'Bevor du antwortest',dur:60,
+  tx:'Jemand fragt dich etwas. Und dein Ja ist schon unterwegs. Stopp. Denk an dich. Was willst du jetzt wirklich? Atme durch. Und antworte nicht sofort. Nimm dir Zeit. Hör zuerst in dich hinein, bevor du jemandem zusagst oder absagst. Du darfst sagen: «Ich melde mich später dazu.» Das ist kein Ausweichen. Das ist der Moment, in dem du dich selbst mitnimmst.',
+  satz:'Ich melde mich später dazu.',step:'<b>Atme einmal durch und antworte nicht sofort.</b> Frag dich zuerst: Was will ich wirklich?'},
+ {g:'Vor dem Nein',id:'egal',ic:'🍽',t:'Bevor ich sage «Mir ist alles recht»',s:'«Wo möchtest du essen?»',k:'Bevor du ausweichst',dur:75,
+  tx:'«Wo möchtest du essen?» Und dein «Mir ist alles recht» liegt schon auf der Zunge. Atme durch. Wenn dich jemand nach deinem Wunsch fragt, darfst du deinen Wunsch sagen. Die Person bittet dich darum. Sie möchte in diesem Moment ein Gegenüber. Mit «Mir ist alles recht» bringst du sie eigentlich in eine doofe Situation. Jetzt muss sie entscheiden, auch über dich. Wenn du einfach sagen würdest, was du möchtest, wäre es für die andere Person so viel einfacher. Dein Wunsch ist keine Zumutung. Er ist eine Antwort.',
+  satz:'Ich hätte Lust auf …',step:'<b>Sag heute einmal, worauf du Lust hast.</b> Auch wenn es nur «Thai» ist.'},
+ {g:'Vor dem Nein',id:'reingehen',ic:'🚪',t:'Bevor ich in eine schwierige Situation gehe',s:'Das Familienessen, das Gespräch, der Raum, vor dem dir graut.',k:'Bevor du reingehst',dur:120,
+  tx:'Gleich gehst du rein. Nimm dir vorher diese zwei Minuten. Atme durch. Streck deine Brust raus. Nimm deine Schultern zurück. Vielleicht kannst du kurz in den Spiegel schauen, oder in den Rückspiegel. Sprich mir nach, laut oder leise: Meine Bedürfnisse sind wichtig. Ich darf mich nicht kleiner halten, damit sich andere wohler fühlen. Ich darf die Stille aushalten. Ich darf einfach in diesem Moment bei mir bleiben. Und keine Wogen glätten. Atme noch einmal durch. Und jetzt geh rein. Mit dir.',
+  satz:'Ich darf bei mir bleiben und keine Wogen glätten.',step:'<b>Schultern zurück, einmal tief ausatmen.</b> Dann geh rein. Mit dir.'},
+ {g:'Beim Nein',id:'rechtfertigen',ic:'📝',t:'Wenn ich mich gerade rechtfertige',s:'«Sorry, ich kann leider nicht, weil …»',k:'Bevor du erklärst',dur:105,
+  tx:'«Sorry, ich kann leider nicht, weil …» Und dann kommt der zweite Grund. Und der dritte. Atme durch. Wir hängen Gründe an, damit die andere Person sagt: «Ja klar, das kann ich verstehen.» Und solange sie das nicht sagt, hast du ein schlechtes Gewissen. Aber wieso? Es reicht doch, wenn du selbst den Grund weisst. Muss dir dein Gegenüber dein Nein erlauben? Oder reicht es, wenn du es dir selbst erlaubst? Gibst du damit nicht die Macht ab, die Macht über deine Entscheidungen? «Ich kann nicht.» Punkt. Lies dein Nein noch einmal. Es reicht.',
+  satz:'Ich kann nicht. Punkt.',step:'<b>Lösch alle Gründe aus deiner Nachricht.</b> Lies dein Nein noch einmal. Es reicht.'},
+ {g:'Beim Nein',id:'nachhaken',ic:'🔁',t:'Wenn jemand nach meinem Nein nachhakt',s:'«Ach komm, nur dieses eine Mal.»',k:'Wenn dein Nein wackelt',dur:105,
+  tx:'«Ach komm, nur dieses eine Mal.» Und schon wackelt dein Nein. Atme durch. Dein Nein darf stehen bleiben. Frag dich mal: Was bringt es, Ja zu sagen, nur weil die andere Person es so möchte? Eigentlich bedeutet das ja, dass sie möchte, dass du dich selbst übergehst. Für sie. Möchtest du das? Du darfst einfach wiederholen: «Ich habe Nein gesagt. Dabei bleibt es.» Ohne neuen Grund. Ohne Entschuldigung. Dein zweites Nein ist kein Streit. Es ist dein erstes Nein, das du ernst nimmst.',
+  satz:'Ich habe Nein gesagt. Dabei bleibt es.',step:'<b>Wiederhole dein Nein</b> ohne neuen Grund und ohne Entschuldigung.'},
+ {g:'Beim Nein',id:'nachricht',ic:'💬',t:'Ich schreibe die Nachricht zum dritten Mal',s:'Damit sie bloss nicht falsch ankommt.',k:'Bevor du abschickst',dur:60,neu:1,
+  tx:'Stopp. Leg kurz das Handy hin. Du schreibst diese Nachricht jetzt zum dritten Mal um, damit sie nicht zu fordernd klingt. Nicht zu bedürftig. Nicht zu viel. Aber weisst du was? Deine erste Version war wahrscheinlich die ehrlichste. Du darfst sagen, was du meinst, ohne Polster und ohne drei Entschuldigungen. Wer dich gern hat, versteht dich auch ohne perfekte Formulierung. Streich das Sorry und schick sie ab.',
+  satz:'Meine erste Version war gut genug.',step:'<b>Streich jedes «Sorry» und jedes «nur»</b> aus deiner Nachricht. Dann schick sie ab.'},
+ {g:'Danach',id:'nein',ic:'🤍',t:'Wenn nach dem Nein das schlechte Gewissen kommt',s:'Du hast Nein gesagt. Und jetzt klopft es an.',k:'Nach deinem Nein',dur:105,
+  tx:'Hey. Du hast gerade Nein gesagt. Und jetzt klopft es an. Atme einmal tief durch. Gratuliere dir. Du bist für dich eingestanden. Vielleicht war es eines deiner ersten Male. Und es wird dir jedes Mal leichter fallen. Das schlechte Gewissen fühlt sich an, als hättest du etwas falsch gemacht. Dabei ist es nur ungewohnt. Frag dich mal: Was hätte dein Ja jemandem gebracht? Ein Ja, das nicht ehrlich gemeint war. Das merkt dein Gegenüber. Ich bin mir sicher, du willst ehrliche, aufrichtige Menschen um dich. Dann darfst du selbst auch so ein Mensch sein. Trink deinen Kaffee. Du hast nichts falsch gemacht. Du hast dich selbst mitgenommen.',
+  satz:'Ich habe nichts falsch gemacht. Ich habe mich mitgenommen.',step:'<b>Gratulier dir kurz.</b> Du bist für dich eingestanden. Dann trink in Ruhe deinen Kaffee.'},
+ {g:'Danach',id:'enttaeuscht',ic:'🌧',t:'Wenn jemand enttäuscht von mir ist',s:'«Schade …» Und schon willst du alles wieder gutmachen.',k:'Wenn jemand enttäuscht ist',dur:90,
+  tx:'«Schade …» Und schon willst du alles wieder gutmachen. Atme durch. Du trägst keine Verantwortung für die Gefühle der anderen. Die anderen dürfen enttäuscht sein über dein Nein. Das ist völlig legitim. Sie dürfen das auch zeigen. Es darf etwas in dir auslösen. Aber es bestimmt nicht, was du tust. Die Enttäuschung ist eine Information an dich. Aber nicht mehr. Nicht jede Enttäuschung ist dein Problem. Manchmal ist sie nur der Preis für deine Ehrlichkeit. Lass sie einfach stehen.',
+  satz:'Ihre Enttäuschung darf da sein. Meine Entscheidung auch.',step:'<b>Lass die Enttäuschung stehen</b>, ohne sie zu reparieren. Ein warmer Satz reicht: «Ich verstehe, dass du enttäuscht bist.»'},
+ {g:'Danach',id:'bereuen',ic:'📅',t:'Nach einem Ja, das ich bereue',s:'Alles in dir hat Nein gerufen.',k:'Nach deinem Ja',dur:120,
+  tx:'Du hast Ja gesagt. Obwohl alles in dir Nein gerufen hat. Und jetzt ärgerst du dich über dich selbst. Atme durch. Das ist alles okay. Das ist uns allen schon passiert. Der Ärger zeigt dir: Du hast gemerkt, dass du dich verlassen hast. Und das ist der Anfang einer Veränderung. Wichtig ist, was du jetzt damit machst. Dein Ja ist nicht in Stein gemeisselt. In ehrlichen Beziehungen darf das Platz haben. Du darfst sagen: «Ich habe gemerkt, dass ich dir etwas voreilig mit Ja geantwortet habe. Ich möchte lieber …» Und wenn es dafür zu spät ist: Überleg dir, wie du es beim nächsten Mal anders machen kannst.',
+  satz:'Mein Ja ist nicht in Stein gemeisselt.',step:'<b>Schreib der Person:</b> «Ich habe gemerkt, dass ich voreilig Ja gesagt habe. Ich möchte lieber …»'},
+ {g:'Danach',id:'abgelehnt',ic:'🍃',t:'Wenn mir jemand Nein sagt',s:'… und ich mich abgelehnt fühle.',k:'Wenn du ein Nein bekommst',dur:90,
+  tx:'«Sorry, ich schaffe es heute nicht.» Und sofort ist da die Frage: Habe ich etwas falsch gemacht? Atme durch. Dreh die Situation einmal um. Wenn du jemandem Nein sagst: Sagst du Nein, weil du die andere Person ablehnst? Oder weil du auf deine eigenen Bedürfnisse hörst? Wieso denkst du, dass es bei ihr anders ist? Ja. Nein. That\'s it. Ein Nein ist eine Information. Keine Bewertung deiner Person. Und wenn dein Nein stehen bleiben darf, dann darf auch ihres stehen bleiben.',
+  satz:'Ein Nein ist eine Information. Keine Bewertung von mir.',step:'<b>Dreh es um:</b> Wann hast du zuletzt Nein gesagt, ohne die Person abzulehnen?'},
+ {g:'Danach',id:'ok',ic:'📱',t:'Wenn ich in eine Nachricht zu viel hineinlese',s:'Da steht nur «Ok.» Kein Smiley, kein Herz.',k:'Wenn das Kopfkino startet',dur:120,
+  tx:'Da steht nur «Ok.» Kein Smiley, kein Herz. Und dein Kopf fängt an zu rattern. Atme durch. Kann es sein, dass die Person gerade beschäftigt ist? «Ok» ist eine Information. Mehr steht da nicht. Frag dich lieber: Was in dir akzeptiert deine Nachricht nicht? Wenn mich ein «Ok» verunsichert, dann meistens, weil ich selbst hinter etwas in meiner Nachricht nicht ganz stehe. Das «Ok» ist ein Spiegel. Lies deine Nachricht noch einmal. Wenn du dahinterstehst, lass sie stehen. Genau wie das «Ok».',
+  satz:'Das «Ok» ist ein Spiegel. Ich stehe zu meiner Nachricht.',step:'<b>Lies deine eigene Nachricht.</b> Wenn du dahinterstehst, lass sie stehen. Ohne nachzufragen.'},
+ {g:'Im Alltag',id:'pause',ic:'☕',t:'Wenn ich keine Pause mache',s:'… weil noch nicht alles erledigt ist.',k:'Wenn die Pause wartet',dur:90,
+  tx:'«Nur noch schnell das.» Und dann noch das. Die Pause kommt, wenn alles erledigt ist. Also nie. Atme durch. Und jetzt schau dir dein To-do einmal von oben an. Wie wichtig ist es für die Welt? Und wie wichtig ist es für deine Welt? Was ist das Schlimmste, wenn du jetzt zuerst eine Pause machst? Vielleicht bist du nachher sogar schneller. Mehr bei dir. Und selbst wenn nicht: Eine Pause ist kein Lohn, den du dir zuerst verdienen musst. Setz dich hin. Die Wäsche wartet.',
+  satz:'Die Pause ist kein Lohn. Die Wäsche wartet.',step:'<b>Setz dich jetzt 10 Minuten hin</b>, bevor alles erledigt ist.'},
+ {g:'Im Alltag',id:'kopf',ic:'🌀',t:'Wenn mir der Kopf platzt',s:'… und ich trotzdem weitermache.',k:'Wenn alles zu viel ist',dur:120,
+  tx:'Die Liste im Kopf wird nicht kürzer. Und aufhören fühlt sich gar nicht wie eine Möglichkeit an. Atme durch. Was würde passieren, wenn du nicht mehr so funktionieren würdest? Wenn du nicht mehr alles tragen würdest? Hast du Angst, dass dann nichts mehr funktioniert? Oder hast du Angst, dass es eben auch ohne dich weitergeht? … [Hier fehlt noch dein Schluss.] Nur weil du etwas tragen kannst, heisst das nicht, dass du es tragen musst. Leg heute eine Sache hin. Nicht alles. Nur eine.',
+  satz:'Nur weil ich etwas tragen kann, heisst das nicht, dass ich es tragen muss.',step:'<b>Leg heute eine Sache hin.</b> Nicht alles. Nur eine.'},
+ {g:'Im Alltag',id:'meinung',ic:'💭',t:'Ich frage schon wieder alle um ihre Meinung',s:'Obwohl ich eigentlich weiss, was ich will.',k:'Bevor du die Nächste fragst',dur:60,neu:1,
+  tx:'Du hast schon drei Freundinnen gefragt. Vielleicht noch deine Mutter. Und jetzt überlegst du, wen du noch fragen könntest. Merkst du was? Du suchst gar keine Meinung. Du suchst jemanden, der dir erlaubt, was du eigentlich schon willst. Hier ist sie, deine Erlaubnis. Du weisst es längst. Dein Bauch hat es dir in der ersten Minute gesagt. Vertrau dir einmal, ganz ohne Umfrage. Du wirst staunen, wie gut das tut.',
+  satz:'Ich weiss, was ich will. Ich brauche keine Abstimmung.',step:'<b>Leg das Handy weg und frag dich:</b> Was würde ich wählen, wenn niemand davon erfahren würde?'}
+]
+;
+const DAILY=[
+['Was hast du heute schon für andere entschieden, bevor du dich selbst gefragt hast?','Frag dich bei der nächsten Entscheidung zuerst: Was will ich?'],
+['Wann hast du dich diese Woche über dich geärgert? Was wolltest du in dem Moment eigentlich?','Sag heute einmal, was du eigentlich wolltest.'],
+['Welches Ja von dieser Woche hätte ein Nein sein dürfen?','Antworte heute auf eine Bitte erst nach einer Stunde.'],
+['Nach welchem Menschen oder Termin fühlst du dich leerer als vorher?','Plane danach 10 Minuten nur für dich ein.'],
+['Was brauchst du heute, das du niemandem sagst?','Sag es heute einer Person.'],
+['Wann hat dein Bauch zuletzt leise Nein gesagt?','Triff heute eine kleine Entscheidung in drei Sekunden.'],
+['Wessen Stimme hörst du, wenn du denkst: «Das macht man nicht»?','Frag dich heute einmal: Ist das meine Regel?'],
+['Wem erklärst du dich am häufigsten?','Schreib heute eine Antwort ohne «weil».'],
+['Bei wem wirst du kleiner, sobald sie den Raum betritt?','Bleib heute einmal genau so, wie du bist.'],
+['Welche Meinung hast du zuletzt runtergeschluckt?','Sag heute einmal: «Ich sehe das anders.»'],
+['Was würdest du tun, wenn es niemand kommentieren würde?','Mach heute eine Mini-Version davon.'],
+['Wofür hast du dir diese Woche noch nicht auf die Schulter geklopft?','Sag es dir laut. Ja, wirklich.'],
+['Was hast du als Kind stundenlang gemacht, einfach weil es Freude gemacht hat?','Gönn dir heute 15 Minuten davon.'],
+['Wann hast du dich zuletzt so richtig wohl gefühlt? Was war da anders?','Hol dir heute ein kleines Stück davon zurück.'],
+['Was müsste erledigt sein, damit du dich ausruhen darfst? Und wer hat diese Liste geschrieben?','Mach heute 20 Minuten Pause, bevor alles erledigt ist.'],
+['Welches Versprechen an dich verschiebst du am häufigsten?','Halte heute die kleinste Version davon.'],
+['Was trägst du mit dir herum, das eigentlich nicht mehr deins ist?','Leg heute eine Sache bewusst ab.'],
+['Wer oder was gibt dir Energie, ohne dass du etwas leisten musst?','Verbring heute ein bisschen Zeit damit.'],
+['Welche Entscheidung kennst du eigentlich schon?','Schreib sie auf. Nur für dich.'],
+['Worauf wartest du gerade, um endlich anzufangen?','Mach heute den kleinsten ersten Schritt.'],
+['Welche Überzeugung von früher passt nicht mehr zu dir?','Erlaub dir heute, sie loszulassen.'],
+['Wo spielst du eine Rolle, um dazuzugehören?','Zeig heute ein kleines Stück mehr von dir.'],
+['Was fühlt sich in deinem Leben gerade an wie ein Pulli, der zu eng geworden ist?','Sprich heute mit jemandem darüber.'],
+['Worauf möchtest du in einem Jahr stolz zurückschauen?','Tu heute eine Sache dafür.'],
+['Wie möchtest du dich heute Abend fühlen?','Plane eine kleine Sache genau dafür ein.'],
+['Welche alte Version von dir darf sich heute verabschieden?','Ertapp dich einmal dabei und mach es anders.'],
+['Woran merkst du, dass du dich gerade selbst wählst?','Achte heute auf einen solchen Moment.'],
+['Was lässt du dir ab heute nicht mehr gefallen, auch nicht von dir selbst?','Schreib es dorthin, wo du es jeden Tag siehst.'],
+['Wofür bist du immer für andere da, aber nie für dich?','Tu es heute für dich.'],
+['Welchen Satz möchtest du dir ab heute öfter sagen?','Sag ihn dir jeden Morgen.']];
+const R=[
+ {id:'moment',ic:'🤍',name:'Für den Moment',k:'Erste Hilfe',d:'Wenn es gerade brennt. Tipp auf deinen Moment, ich bin kurz für dich da.',sk:'Dein Satz für jetzt',items:MOMENT},
+ {id:'rueckenwind',ic:'✨',name:'Rückenwind',k:'Wenn du dich klein fühlst',d:'Kurze Sätze von mir, wenn du Mut brauchst. Hör sie dir an, so oft du willst.',sk:'Dein Satz zum Mitnehmen',items:[
+  {id:'vertrauen',ic:'🌿',t:'Ich darf mir vertrauen',s:'Für Tage, an denen du an dir zweifelst.',k:'Rückenwind',dur:30,tx:'Weisst du, wie oft dein Bauch schon recht hatte? Öfter, als du denkst. Du hast ihm nur nicht immer geglaubt. Heute darfst du es. Du brauchst keine Abstimmung und keine Beweise. Du kennst dich. Und du darfst dir vertrauen.',satz:'Ich darf mir vertrauen. Mein Bauch lag schon so oft richtig.',step:'<b>Triff heute eine kleine Entscheidung, ohne jemanden zu fragen.</b> Nur du und dein Bauch.'},
+  {id:'platz',ic:'🪑',t:'Ich darf Platz einnehmen',s:'Wenn du dich wieder kleiner machst, als du bist.',k:'Rückenwind',dur:30,tx:'Deinen Platz brauchst du dir nicht zu verdienen. Nicht mit Leistung, nicht mit Lieb-Sein, nicht mit Funktionieren. Er gehört dir einfach. Setz dich hin. Sag deine Meinung. Nimm dir die Zeit. Der Raum hält das aus. Und du auch.',satz:'Meinen Platz brauche ich mir nicht zu verdienen. Ich darf ihn einfach nehmen.',step:'<b>Sag heute in einem Gespräch einmal deine Meinung</b>, ohne sie mit «vielleicht» oder «nur» kleiner zu machen.'},
+  {id:'geschafft',ic:'🏔',t:'Ich habe schon so viel geschafft',s:'Für die Momente, in denen du nur siehst, was fehlt.',k:'Rückenwind',dur:30,tx:'Du siehst immer, was noch fehlt. Was du noch nicht kannst, was noch nicht perfekt ist. Aber schau mal zurück. Was du alles getragen hast. Was du gelöst hast. Wie oft du weitergemacht hast, obwohl es schwer war. Niemand hat das gesehen. Aber du darfst es sehen. Heute.',satz:'Ich habe so viel geschafft, das niemand gesehen hat. Ich sehe es.',step:'<b>Schreib drei Dinge auf, die du dieses Jahr geschafft hast.</b> Auch die kleinen. Gerade die kleinen.'},
+  {id:'zuviel',ic:'🌊',t:'Ich bin nicht zu viel',s:'Wenn du dich für deine Gefühle schämst.',k:'Rückenwind',dur:30,tx:'Zu emotional. Zu sensibel. Zu kompliziert. Vielleicht hast du das oft gehört. Und irgendwann hast du angefangen, dich kleiner zu machen, damit es für alle bequem ist. Deine Gefühle sind nicht zu viel. Sie sind Informationen. Sie zeigen dir, was dir wichtig ist. Du darfst sie haben. Alle.',satz:'Ich bin nicht zu viel. Ich bin einfach ganz da.',step:'<b>Sag heute einmal ehrlich, wie es dir geht,</b> wenn dich jemand fragt. Ohne «passt schon».'},
+  {id:'langsam',ic:'🐢',t:'Ich darf mein Tempo gehen',s:'Wenn alle anderen schneller zu sein scheinen.',k:'Rückenwind',dur:30,tx:'Die anderen sind schon weiter. Haben mehr erreicht. Wissen genau, was sie wollen. So sieht es zumindest aus. Aber du siehst nur einen kleinen Ausschnitt. Du bist nicht zu spät. Du bist auf deinem Weg. In deinem Tempo. Und das ist genau richtig.',satz:'Ich bin nicht zu spät. Ich bin auf meinem Weg.',step:'<b>Leg heute einmal bewusst das Handy weg,</b> wenn du merkst, dass du dich vergleichst.'}]},
+ {id:'morgen',daily:1,ic:'☕',name:'Morgen-Moment',k:'2 Minuten für dich',d:'Bevor der Tag dich hat: eine Frage für dich, ein kleiner Moment für deinen Alltag. Jeden Tag eine neue.',sk:'Deine Frage für heute',items:[
+  {id:'heute',ic:'☀️',t:'Was will ich heute für mich?',s:'Bevor alle anderen etwas von dir wollen.',k:'Morgen-Moment',dur:90,tx:'Guete Morge. Bevor du dein Handy aufmachst, bevor die ersten Nachrichten kommen, bevor du weisst, was alle anderen heute von dir brauchen: Frag dich kurz selbst. Was will ich heute für mich? Nicht viel. Eine Sache. Eine Pause, ein Spaziergang, ein Nein, ein schöner Kaffee. Nimm sie dir vor. Und dann geh in deinen Tag.',satz:'Was will ich heute für mich?',step:'<b>Schreib deine eine Sache auf einen Zettel</b> oder als Erinnerung ins Handy. Für heute Nachmittag.'},
+  {id:'versprechen',ic:'🤝',t:'Ein Versprechen an mich',s:'So klein, dass du es sicher hältst.',k:'Morgen-Moment',dur:90,tx:'Jeder Freundin würdest du dein Wort halten. Heute hältst du es auch für dich. Such dir ein kleines Versprechen aus. So klein, dass du es ganz sicher schaffst. Zehn Minuten nur für dich. Früher ins Bett. Ein Glas Wasser, bevor du allen antwortest. Und heute Abend darfst du stolz sein, dass du dich auf dich verlassen kannst.',satz:'Heute halte ich mein Wort. Auch mir gegenüber.',step:'<b>Sag dein Versprechen einmal laut.</b> Dann wird es echt.'}]},
+ {id:'abend',ic:'🌙',name:'Abend-Check',k:'Den Tag loslassen',d:'Bevor du einschläfst: ablegen, was nicht deins ist. Und sehen, was du heute für dich getan hast.',sk:'Dein Satz für die Nacht',items:[
+  {id:'verlassen',ic:'🌒',t:'Wenn ich mich heute wieder verlassen habe',s:'Solche Tage wird es immer geben.',k:'Abend-Check',dur:120,tx:'Hey. Es ist alles gut. Es ist alles okay. Solche Tage wird es immer geben. Und weisst du was? Dass du gemerkt hast, dass du dich heute verlassen hast, ist schon ein riesiger Schritt. Früher hättest du es vielleicht gar nicht bemerkt. Das Wichtige ist, wie du morgen weitermachst. Plan dir für morgen Inseln in deinen Alltag. Kleine Momente, die dir helfen, bei dir zu bleiben. Ein Kaffee an der Sonne. Fünf Minuten ohne Handy. Denn wenn es schnell gehen muss, kannst du nur für dich einstehen, wenn du schon bei dir bist. Welche Insel planst du dir für morgen? Für heute ist es genug. Du darfst den Tag jetzt loslassen.',satz:'Für heute ist es genug. Morgen plane ich mir eine Insel.',step:'<b>Plan dir eine Insel für morgen:</b> einen Kaffee an der Sonne, fünf Minuten ohne Handy, eine Pause vor dem Erledigen.'},
+  {id:'getan',ic:'🕯',t:'Was habe ich heute für mich getan?',s:'Auch kleine Dinge zählen.',k:'Abend-Check',dur:90,tx:'Der Tag ist vorbei. Und bevor dein Kopf anfängt aufzuzählen, was alles nicht geklappt hat, frag ihn etwas anderes: Was habe ich heute für mich getan? Vielleicht war es nur ein Moment. Ein ehrlicher Satz. Eine Pause. Ein Nein. Das zählt. Jeder dieser Momente ist ein Schritt zu dir.',satz:'Heute habe ich mich nicht vergessen.',step:'<b>Denk an einen Moment von heute,</b> in dem du an dich gedacht hast. Und lass ihn kurz wirken.'},
+  {id:'ablegen',ic:'🍂',t:'Das schlechte Gewissen ablegen',s:'Wenn das Kopfkino nicht aufhört.',k:'Abend-Check',dur:90,tx:'Dein Kopf spielt das Gespräch von heute nochmals ab. Was du hättest sagen sollen. Was die andere jetzt wohl denkt. Halt kurz an. Das, was du heute gesagt hast, war gut genug. Was die anderen daraus machen, gehört ihnen. Leg es für heute ab. Du darfst schlafen, ohne alles gelöst zu haben.',satz:'Was die anderen denken, gehört ihnen. Ich darf jetzt schlafen.',step:'<b>Atme dreimal tief aus</b> und stell dir vor, du legst den Tag wie eine Tasche neben dein Bett.'}]},
+ {id:'saetze',ic:'💬',name:'Satz-Bibliothek',k:'Zum Kopieren',d:'Fertige Sätze für echte Situationen. Kopieren, anpassen, abschicken. Bald auch auf Mundart.',lib:[
+  {h:'Absagen, ohne Ausrede',p:['Ich schaffe es diesmal nicht. Ich wünsche euch einen schönen Abend!','Heute passt es für mich nicht. Lass uns gern ein anderes Mal abmachen.']},
+  {h:'Nein im Job',p:['Das kann ich diese Woche nicht übernehmen. Ich habe meine Kapazität schon verplant.','Ich helfe gern, aber nicht bis morgen. Was wäre die zweitbeste Lösung?']},
+  {h:'Zeit gewinnen',p:['Ich schau kurz und melde mich bis morgen.','Lass mich darüber schlafen.']},
+  {h:'Familie und Feiertage',p:['Darüber möchte ich heute nicht reden.','Ich sehe das anders. Und das ist okay.']},
+  {h:'Wenn jemand enttäuscht ist',p:['Ich verstehe, dass du enttäuscht bist. Meine Entscheidung bleibt trotzdem.']},
+  {h:'Für dich, aus dem Manifest',p:['Ich darf jemanden enttäuschen und trotzdem ein guter Mensch sein.','Mein Nein braucht keine Genehmigung.','Ich darf lieb sein, ohne mich selbst zu vergessen.']}]},
+ {id:'journal',ic:'📖',name:'Mein Journal',k:'Deine Antworten',d:'Alles, was du auf die Fragen des Tages geschrieben hast. Es bleibt nur auf deinem Handy.',journal:1},
+ {id:'podcast',ic:'🎙',name:'Podcast',k:'Ex Good Girl',d:'Alle Folgen an einem Ort. Und Bonus-Folgen, die es nur hier gibt.',pod:[
+  {b:true,t:'Du hast gefragt · Dezember',s:'Ich beantworte eure Fragen aus dem Fragekasten.'},
+  {b:true,t:'Hinter den Kulissen',s:'Wie es mir gerade selbst mit dem Thema Tun geht.'},
+  {b:false,t:'Harmonie um jeden Preis ist kein Frieden',s:'Ex Good Girl · Freitag, 11. Dezember'},
+  {b:false,t:'Alle Folgen auf Spotify',s:'Der öffentliche Podcast, jeden Freitag um 18 Uhr'}]}
+];
+const $=s=>document.querySelector(s);
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const h=new Date().getHours();$('#greet').innerHTML=h<11?'Guete Morge.<br><i>Schön, dass du da bist.</i>':h<18?'Schön, dass<br><i>du da bist.</i>':'Guete Abig.<br><i>Schön, dass du da bist.</i>';
+const grid=$('#grid');
+R.filter(r=>r.id!=='moment').forEach(r=>{const b=el('button','tile');b.dataset.go='r/'+r.id;b.append(el('span','ic',r.ic),el('b','',r.name),el('span','',r.k));grid.append(b)});
+const f=el('button','tile wide');f.dataset.go='frage';f.append(el('span','ic','✉️'));const fw=el('div');fw.append(el('b','','Stell mir eine Frage'),el('span','','Anonym möglich. Antworten im Audio «Du hast gefragt».'));f.append(fw);grid.append(f);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
+let timer=null,pos=0,LEN=60,cur=null;
+const AUD={"abgelehnt": 56, "ablegen": 68, "bereuen": 75, "egal": 55, "enttaeuscht": 63, "geschafft": 34, "getan": 53, "heute": 43, "ja": 38, "kopf": 56, "langsam": 44, "meinung": 63, "nachhaken": 70, "nachricht": 55, "nein": 81, "ok": 85, "pause": 57, "platz": 32, "rechtfertigen": 64, "reingehen": 80, "verlassen": 69, "versprechen": 49, "vertrauen": 35, "zuviel": 39};const au=new Audio();window._au=au;au.preload="none";let real=false;
+
+function stop(){clearInterval(timer);timer=null;$('#play').innerHTML=PLAY}
+function reset(){stop();pos=0;$('#prog').style.width='0%';try{au.pause();au.currentTime=0}catch(e){}}
+$('#play').innerHTML=PLAY;
+$('#play').addEventListener('click',()=>{if(real){if(au.paused){au.play();$('#play').innerHTML=PAUSE}else{au.pause();$('#play').innerHTML=PLAY}return}if(timer){stop();return}$('#play').innerHTML=PAUSE;timer=setInterval(()=>{pos+=.25;$('#prog').style.width=Math.min(100,pos/LEN*100)+'%';if(pos>=LEN)reset()},250)});
+au.addEventListener('timeupdate',()=>{if(au.duration)$('#prog').style.width=(au.currentTime/au.duration*100)+'%'});
+au.addEventListener('ended',()=>{$('#play').innerHTML=PLAY;$('#prog').style.width='0%'});
+$('#tgl').addEventListener('click',()=>{const t=$('#tx');t.classList.toggle('on');$('#tgl').textContent=t.classList.contains('on')?'Text ausblenden':'Text anzeigen'});
+async function cp(text,btn,lbl){try{await navigator.clipboard.writeText(text);btn.textContent='Kopiert ✓'}catch(e){btn.textContent='Kopieren nicht möglich'}setTimeout(()=>btn.textContent=lbl,2000)}
+$('#copy').addEventListener('click',()=>cp($('#satz').textContent,$('#copy'),'Satz kopieren'));
+$('#iback').addEventListener('click',()=>{location.hash=cur?'r/'+cur:''});
+$('#send').addEventListener('click',()=>{if(!$('#q').value.trim()){$('#qnote').textContent='Schreib zuerst deine Frage. 🤍';return}$('#q').value='';$('#qnote').textContent='Danke! Im Prototyp wird die Frage noch nicht verschickt. In der fertigen App kommt sie direkt bei Melanie an.'});
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0)}
+function dailyCard(){const c=el('div','daily');let i=(Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5))%30;
+ const render=()=>{c.replaceChildren();const hd=el('div','k','Deine Frage für heute · '+(i+1)+' von 30');const q=el('h3','',DAILY[i][0]);const mo=el('p','');mo.append(el('b','','Dein Moment: '),document.createTextNode(DAILY[i][1]));
+  const ta=el('textarea');ta.placeholder='Schreib, was kommt. Nur für dich, es bleibt auf deinem Handy.';const key='mr_q_'+i;try{ta.value=localStorage.getItem(key)||''}catch(e){}ta.addEventListener('input',()=>{try{localStorage.setItem(key,ta.value)}catch(e){}});
+  const nav=el('div','dnav');const p=el('button','dbtn','← Vorherige');const n=el('button','dbtn','Nächste →');p.addEventListener('click',()=>{i=(i+29)%30;render()});n.addEventListener('click',()=>{i=(i+1)%30;render()});nav.append(p,n);
+  c.append(hd,q,mo,ta,nav)};render();return c}
+function rubric(r){cur=r.id;$('#rk').textContent=r.k;$('#rt').textContent=r.name;$('#rd').textContent=r.d;const L=$('#rlist');L.replaceChildren();
+ if(r.daily)L.append(dailyCard());
+ if(r.journal){let n=0;DAILY.forEach((d,i)=>{let v='';try{v=localStorage.getItem('mr_q_'+i)||''}catch(e){}if(!v.trim())return;n++;const c=el('div','lib');c.append(el('div','k','Frage '+(i+1)),el('h3','',d[0]),el('p','',v));c.querySelector('.k').style.color='#B08A4A';L.append(c)});if(!n){const c=el('div','lib');c.append(el('h3','','Noch leer'),el('p','','Beantworte die Frage des Tages im Morgen-Moment. Deine Antworten erscheinen dann hier.'));const b=el('button','copy','Zur Frage des Tages');b.dataset.go='r/morgen';c.append(b);L.append(c)}}
+ let lastg=null;
+ if(r.items)r.items.forEach(m=>{if(m.g&&m.g!==lastg){lastg=m.g;const hh=el('div','grp',m.g);L.append(hh)}const b=el('button','mbtn');b.dataset.go='i/'+r.id+'/'+m.id;const ic=el('div','ic',m.ic);const w=el('div');w.append(el('b','',m.t),el('span','',m.s));b.append(ic,w);L.append(b)});
+ if(r.lib)r.lib.forEach(g=>{const c=el('div','lib');c.append(el('h3','',g.h));g.p.forEach(t=>{c.append(el('p','','«'+t+'»'));const b=el('button','copy','Kopieren');b.addEventListener('click',()=>cp(t,b,'Kopieren'));c.append(b)});L.append(c)});
+ if(r.pod)r.pod.forEach(p=>{const c=el('div','pod'+(p.b?' bonus':''));c.append(el('div','cov',p.b?'Bonus':'Ex Good Girl'));const w=el('div');if(p.b)w.append(el('div','badge','NUR FÜR MITGLIEDER'));w.append(el('b','',p.t),el('span','',p.s));c.append(w);L.append(c)});
+ show('rubric')}
+function item(r,m){cur=r.id;reset();real=!!AUD[m.id];if(real){au.src='audio/'+m.id+'.m4a';LEN=AUD[m.id]}else{au.removeAttribute('src');LEN=m.dur||60}$('#ph').textContent=real?'':'Dieses Audio nehme ich gerade für dich auf. Den Text kannst du schon lesen.';$('#ph').style.display=real?'none':'';$('#dur').textContent='ca. '+(LEN>=60?Math.round(LEN/60)+' Min.':LEN+' Sekunden');$('#ik').textContent=m.k||r.k;$('#it').textContent=m.t;$('#tx').textContent=m.tx;$('#tx').classList.remove('on');$('#tgl').textContent='Text anzeigen';$('#sk').textContent=r.sk;$('#satz').textContent=m.satz;$('#schritt').innerHTML=m.step;show('item')}
+function route(){reset();const p=location.hash.slice(1).split('/');
+ if(p[0]==='r'){const r=R.find(x=>x.id===p[1]);if(r)return rubric(r)}
+ if(p[0]==='i'){const r=R.find(x=>x.id===p[1]),m=r&&r.items.find(x=>x.id===p[2]);if(m)return item(r,m)}
+ if(p[0]==='frage')return show('frage');
+ const old=R[0].items.find(x=>x.id===p[0]);if(old)return item(R[0],old);
+ cur=null;show('home')}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
